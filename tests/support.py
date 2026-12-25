@@ -221,9 +221,7 @@ class SmartPyBase(unittest.TestCase):
                 except subprocess.TimeoutExpired:
                     proc.kill()
                     proc.wait(timeout=2)
-                    self.fail(
-                        f"interactive smartpy did not finish within {timeout}s: {output!r}"
-                    )
+                    self.fail(f"interactive smartpy did not finish within {timeout}s: {output!r}")
             returncode = proc.wait(timeout=2)
         finally:
             os.close(master)
