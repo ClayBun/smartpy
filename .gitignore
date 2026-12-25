@@ -1,0 +1,26 @@
+# Python bytecode and tool caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Packaging artifacts
+build/
+dist/
+*.egg-info/
+*.whl
+*.tar.gz
+
+# Local environments and editor files
+.venv/
+venv/
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Temporary benchmark output (committed results live under benchmarks/results/)
+benchmarks/*.json
+*.tmp

@@ -1,0 +1,43 @@
+name: Android (Termux ARM64, self-hosted)
+
+# Android CI is intentionally opt-in: it requires a self-hosted Android ARM64
+# runner with Termux and the verified Monty Native binary. No such runner is
+# provided by GitHub-hosted Actions images. If no runner is configured, this
+# workflow is simply not run; results are never simulated or faked.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  termux:
+    name: Termux ARM64 tests and benchmark
+    runs-on: [self-hosted, android, arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Termux, Monty Native and Python
+        run: |
+          set -eu
+          command -v python3
+          python3 --version
+          command -v monty-native
+          monty-native --version
+          command -v pip
+          command -v bun || true
+      - name: Run portable test suite against the source checkout
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 -m unittest discover -s tests -v
+      - name: Run benchmark on this Android runner
+        run: |
+          set -eu
+          python3 benchmarks/benchmark.py --runs 15 --json benchmark-android.json | tee benchmark-android.txt
+      - name: Upload Android benchmark report
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-android-arm64
+          path: |
+            benchmark-android.json
+            benchmark-android.txt
+          if-no-files-found: error

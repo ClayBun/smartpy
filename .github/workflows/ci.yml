@@ -1,0 +1,128 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint, format, compile and import
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ruff (dev tool only)
+        run: python -m pip install --disable-pip-version-check "ruff>=0.6"
+      - name: Ruff lint
+        run: ruff check .
+      - name: Ruff format check
+        run: ruff format --check .
+      - name: Compile all Python sources
+        run: python -m compileall -q smartpy tests benchmarks
+      - name: Import validation
+        run: |
+          python - <<'PY'
+          import smartpy
+          import smartpy.analyzer
+          import smartpy.cache
+          import smartpy.compatibility
+          import smartpy.router
+          from smartpy.compatibility import load_compatibility, load_config
+          from smartpy.router import main
+          print("imports ok:", smartpy.SMARTPY_VERSION, callable(main), callable(load_config))
+          PY
+      - name: Shell syntax check
+        run: sh -n install.sh uninstall.sh
+
+  tests:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run portable test suite
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -m unittest discover -s tests -v
+
+  package:
+    name: Package install check (pip install .)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install from checkout with pip
+        run: |
+          python -m pip install --disable-pip-version-check .
+          python -m pip show smartpy
+      - name: Verify installed console script and bundled compatibility DB
+        run: |
+          set -eu
+          export HOME="$RUNNER_TEMP/smartpy-package-home"
+          rm -rf "$HOME"
+          mkdir -p "$HOME"
+          unset SMARTPY_HOME
+          command -v smartpy
+          smartpy --version
+          smartpy --info --json > info.json
+          python - <<'PY'
+          import json, os, pathlib
+          info = json.load(open("info.json"))
+          db = pathlib.Path(info["compatibility_db"])
+          assert db.is_file(), db
+          assert info["compatibility_db_sha256"], info
+          assert info["monty_verified_version"].startswith("monty-runtime "), info
+          assert info["smartpy_version"] == "1.0.0", info
+          print("installed DB:", db)
+          PY
+          smartpy -c "print('package-monty-route', sum(range(4)))"
+          printf 'import sqlite3\nprint("package-cpython", bool(sqlite3.sqlite_version))\n' > fallback.py
+          set +e
+          smartpy fallback.py > refused.out 2> refused.err
+          rc=$?
+          set -e
+          test "$rc" -eq 77
+          grep -q "CPython fallback refused" refused.err
+          smartpy --allow-cpython-fallback fallback.py
+          smartpy --runtime cpython -c "print('package-explicit-cpython')"
+          smartpy --version
+
+  benchmark:
+    name: Benchmark report (Ubuntu, informational)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package
+        run: python -m pip install --disable-pip-version-check .
+      - name: Run benchmark (no fixed performance thresholds)
+        run: |
+          set -eu
+          export HOME="$RUNNER_TEMP/smartpy-bench-home"
+          rm -rf "$HOME"
+          mkdir -p "$HOME"
+          unset SMARTPY_HOME
+          python benchmarks/benchmark.py --runs 10 --json benchmark-ubuntu.json | tee benchmark-ubuntu.txt
+      - name: Upload benchmark report
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-ubuntu-python-3.12
+          path: |
+            benchmark-ubuntu.json
+            benchmark-ubuntu.txt
+          if-no-files-found: error

@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smartpy"
+version = "1.0.0"
+description = "Conservative hybrid Python runtime router: Monty Native first, existing CPython fallback under an explicit policy."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ClayBun" }]
+keywords = ["python", "monty", "runtime", "router", "termux", "android"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Interpreters",
+  "Topic :: System :: Shells",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6"]
+
+[project.scripts]
+smartpy = "smartpy.router:main"
+
+[project.urls]
+Source = "https://github.com/ClayBun/smartpy"
+Issues = "https://github.com/ClayBun/smartpy/issues"
+
+[tool.setuptools]
+packages = ["smartpy"]
+
+[tool.setuptools.data-files]
+"share/smartpy" = ["compatibility/modules.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["benchmarks/results"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "W"]
