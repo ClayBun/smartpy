@@ -214,9 +214,16 @@ class SmartPyBase(unittest.TestCase):
                         output += chunk
                     break
             if proc.poll() is None:
-                proc.kill()
-                proc.wait(timeout=2)
-                self.fail(f"interactive smartpy did not finish within {timeout}s: {output!r}")
+                # The PTY master can report EIO just before the child is
+                # reaped; give the process a short grace period before failing.
+                try:
+                    proc.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=2)
+                    self.fail(
+                        f"interactive smartpy did not finish within {timeout}s: {output!r}"
+                    )
             returncode = proc.wait(timeout=2)
         finally:
             os.close(master)
