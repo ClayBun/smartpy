@@ -88,7 +88,9 @@ jobs:
           assert info["smartpy_version"] == "1.0.0", info
           print("installed DB:", db)
           PY
-          smartpy -c "print('package-monty-route', sum(range(4)))"
+          # No Monty binary is installed on Ubuntu runners: explicit CPython and
+          # the authorized fallback are the portable package-install checks.
+          smartpy --runtime cpython -c "print('package-cpython-explicit', 6 * 7)"
           printf 'import sqlite3\nprint("package-cpython", bool(sqlite3.sqlite_version))\n' > fallback.py
           set +e
           smartpy fallback.py > refused.out 2> refused.err
