@@ -1,4 +1,5 @@
 """Compatibility database, analyzer and real Monty capability tests."""
+
 from __future__ import annotations
 
 import hashlib
@@ -29,9 +30,7 @@ class TestCompatibilityDatabase(SmartPyBase):
         self.assertEqual(db["schema_version"], 1)
         self.assertEqual(db["unknown_policy"], "unsupported")
         self.assertEqual(db["monty"]["version"], MONTY_EXPECTED_VERSION)
-        self.assertEqual(
-            db["monty"]["source_commit"], "39a02a1feb657ce151dd52afa4f00441f44164ac"
-        )
+        self.assertEqual(db["monty"]["source_commit"], "39a02a1feb657ce151dd52afa4f00441f44164ac")
         body = {key: value for key, value in db.items() if key != "content_sha256"}
         canonical = hashlib.sha256(
             json.dumps(body, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -213,8 +212,7 @@ class TestAnalyzer(SmartPyBase):
             "datetime": "from datetime import date\nprint(date(2024, 1, 2).isoformat())",
             "decimal": "from decimal import Decimal\nprint(Decimal('0.1') + Decimal('0.2'))",
             "collections": (
-                "from collections import deque, Counter\n"
-                "print(list(deque([1, 2])), Counter('aab'))"
+                "from collections import deque, Counter\nprint(list(deque([1, 2])), Counter('aab'))"
             ),
             "functools": (
                 "from functools import lru_cache\n@lru_cache(None)\ndef f(x): return x\nprint(f(3))"
@@ -229,9 +227,7 @@ class TestAnalyzer(SmartPyBase):
             ),
             "fstring": "x = 3.14159\nprint(f'{x=:.2f}')",
             "asyncio_basic": (
-                "import asyncio\n"
-                "async def main():\n    await asyncio.sleep(0)\n"
-                "asyncio.run(main())"
+                "import asyncio\nasync def main():\n    await asyncio.sleep(0)\nasyncio.run(main())"
             ),
             "dataclass_field": (
                 "from dataclasses import dataclass, field\n"

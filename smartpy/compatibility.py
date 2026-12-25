@@ -1,4 +1,5 @@
 """Configuration and verified compatibility database loading."""
+
 from __future__ import annotations
 
 import os
@@ -66,9 +67,7 @@ def load_config(home: str) -> dict[str, Any]:
 
     policy = data.get("fallback_policy", "ask")
     if policy not in ("deny", "ask", "allow"):
-        raise ConfigError(
-            f"fallback_policy must be 'deny', 'ask', or 'allow', got {policy!r}"
-        )
+        raise ConfigError(f"fallback_policy must be 'deny', 'ask', or 'allow', got {policy!r}")
 
     trusted_raw = data.get("trusted_paths", [])
     if not isinstance(trusted_raw, list):
@@ -78,9 +77,7 @@ def load_config(home: str) -> dict[str, Any]:
         for index, item in enumerate(trusted_raw)
     ]
 
-    monty_path = _normalise_abs_path(
-        data.get("monty_path", _default_monty_path()), "monty_path"
-    )
+    monty_path = _normalise_abs_path(data.get("monty_path", _default_monty_path()), "monty_path")
     cpython_path = _normalise_abs_path(
         data.get("cpython_path", _default_cpython_path()), "cpython_path"
     )
@@ -147,9 +144,7 @@ def load_compatibility(home: str, path: str | None = None) -> dict[str, Any]:
         with open(db_path, "rb") as handle:
             raw = handle.read()
     except OSError as exc:
-        raise ConfigError(
-            f"cannot read compatibility database {db_path}: {exc}"
-        ) from exc
+        raise ConfigError(f"cannot read compatibility database {db_path}: {exc}") from exc
     try:
         db = json.loads(raw.decode("utf-8"))
     except (UnicodeError, json.JSONDecodeError) as exc:
@@ -208,9 +203,7 @@ def load_compatibility(home: str, path: str | None = None) -> dict[str, Any]:
             raise ConfigError(f"{key} must be an object of strings")
 
     allowed_kwargs = db.get("dataclass_allowed_kwargs", [])
-    if not isinstance(allowed_kwargs, list) or not all(
-        isinstance(x, str) for x in allowed_kwargs
-    ):
+    if not isinstance(allowed_kwargs, list) or not all(isinstance(x, str) for x in allowed_kwargs):
         raise ConfigError("dataclass_allowed_kwargs must be a string array")
 
     # Older schema-1 databases may lack an explicit member allowlist. Treat a
@@ -220,12 +213,12 @@ def load_compatibility(home: str, path: str | None = None) -> dict[str, Any]:
         raise ConfigError("allowed_members must be an object of string arrays")
     normalized_members: dict[str, set[str]] = {}
     for module, members in allowed_members.items():
-        if not isinstance(module, str) or not isinstance(members, list) or not all(
-            isinstance(member, str) for member in members
+        if (
+            not isinstance(module, str)
+            or not isinstance(members, list)
+            or not all(isinstance(member, str) for member in members)
         ):
-            raise ConfigError(
-                "allowed_members must map module names to string arrays"
-            )
+            raise ConfigError("allowed_members must map module names to string arrays")
         normalized_members[module] = set(members)
 
     db["_path"] = db_path
@@ -233,9 +226,7 @@ def load_compatibility(home: str, path: str | None = None) -> dict[str, Any]:
     db["_allowed_set"] = set(allowed)
     db["_rejected_map"] = dict(rejected)
     db["_supported_set"] = set(db["supported_modules"])
-    db["_supported_by_length"] = sorted(
-        db["supported_modules"], key=len, reverse=True
-    )
+    db["_supported_by_length"] = sorted(db["supported_modules"], key=len, reverse=True)
     db["_known_unsupported_set"] = set(db["known_unsupported_modules"])
     db["_unsupported_builtins_set"] = set(db["unsupported_builtins"])
     db["_dynamic_code_set"] = set(db["dynamic_code_builtins"])

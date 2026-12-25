@@ -8,6 +8,7 @@ The package keeps its top-level imports tiny so the ``--help``/``--version``
 paths and the explicit-CPython path avoid importing the AST parser, JSON
 encoder/decoder, or hashlib wrappers.
 """
+
 from __future__ import annotations
 
 SMARTPY_VERSION = "1.0.0"

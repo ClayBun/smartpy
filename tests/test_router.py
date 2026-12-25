@@ -1,4 +1,5 @@
 """Router CLI, process execution, fallback, cache and installer tests."""
+
 from __future__ import annotations
 
 import importlib.util
@@ -51,9 +52,7 @@ class TestAuditAndInfo(SmartPyBase):
         self.assertEqual(info["monty_verified_version"], MONTY_EXPECTED_VERSION)
         self.assertEqual(info["fallback_policy"], "ask")
         self.assertEqual(info["compatibility_db_sha256"], self.db_sha256())
-        self.assertEqual(
-            info["monty_source_commit"], "39a02a1feb657ce151dd52afa4f00441f44164ac"
-        )
+        self.assertEqual(info["monty_source_commit"], "39a02a1feb657ce151dd52afa4f00441f44164ac")
         self.assertTrue(info["cpython_path_version"].startswith("Python "))
         if REAL_MONTY:
             self.assertEqual(info["monty_path_version"], MONTY_EXPECTED_VERSION)
@@ -131,7 +130,7 @@ class TestFakeRuntimeRouting(SmartPyBase):
         wrapper.write_text(
             "#!/bin/sh\n"
             f"printf '%s\\n' \"$*\" >> {shlex.quote(str(log))}\n"
-            f"exec {shlex.quote(REAL_PYTHON)} \"$@\"\n",
+            f'exec {shlex.quote(REAL_PYTHON)} "$@"\n',
             encoding="utf-8",
         )
         wrapper.chmod(0o755)
@@ -139,9 +138,7 @@ class TestFakeRuntimeRouting(SmartPyBase):
 
     def test_auto_routes_compatible_to_monty_and_incompatible_to_cpython(self) -> None:
         wrapper, log = self.make_fake_monty()
-        home = self.make_home(
-            monty_path=str(wrapper), fallback_policy="ask", cache_enabled=False
-        )
+        home = self.make_home(monty_path=str(wrapper), fallback_policy="ask", cache_enabled=False)
         compatible = self.write_script("ok.py", "print('fake-monty-ran', sum(range(5)))\n")
         r = self.run_smartpy([str(compatible)], home=home)
         self.assertEqual(r.returncode, 0, r.stderr)
@@ -328,7 +325,9 @@ class TestCPythonRouting(SmartPyBase):
 
                 # Explicit authorization permits the CPython fallback.
                 result = self.run_smartpy(["--allow-cpython-fallback", str(script)])
-                self.assertEqual(result.returncode, expected_rc, f"{result.stdout}\n{result.stderr}")
+                self.assertEqual(
+                    result.returncode, expected_rc, f"{result.stdout}\n{result.stderr}"
+                )
                 self.assertIn(CPYTHON_NOTICE, result.stderr)
                 self.assertIn("automatic fallback", result.stderr)
                 combined = result.stdout + "\n" + result.stderr
@@ -394,7 +393,11 @@ class TestCPythonRouting(SmartPyBase):
 
         # Standard input is passed to a CPython -c program (Monty has no stdin).
         result = self.run_smartpy(
-            ["--allow-cpython-fallback", "-c", "import sys; print('input=', sys.stdin.read().strip())"],
+            [
+                "--allow-cpython-fallback",
+                "-c",
+                "import sys; print('input=', sys.stdin.read().strip())",
+            ],
             input_text="hello stdin\n",
         )
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -579,7 +582,9 @@ class TestErrorsAndProcesses(SmartPyBase):
             ["--info", "script.py"],
             ["--json", "-c", "print(1)"],
             ["--unknown", "-c", "print(1)"],
-            ["--",],
+            [
+                "--",
+            ],
         ):
             with self.subTest(args=args):
                 r = self.run_smartpy(args)
@@ -716,7 +721,10 @@ class TestCacheAndRepeatedExecution(SmartPyBase):
         self.assertFalse(first["cache_hit"])
         second = self.check_json(script=script, home=home)
         self.assertFalse(second["cache_hit"])
-        self.assertFalse((home / "cache" / "analysis").exists() and any((home / "cache" / "analysis").glob("*.json")))
+        self.assertFalse(
+            (home / "cache" / "analysis").exists()
+            and any((home / "cache" / "analysis").glob("*.json"))
+        )
 
     def test_repeated_execution_is_stable(self) -> None:
         script = self.write_script("repeat.py", "print('repeat-ok', sum(range(10)))\n")
@@ -758,15 +766,13 @@ class TestInstallAndUninstall(SmartPyBase):
             f"  printf '%s\\n' {shlex.quote(version)}\n"
             "  exit 0\n"
             "fi\n"
-            f"exec {shlex.quote(REAL_PYTHON)} \"$@\"\n",
+            f'exec {shlex.quote(REAL_PYTHON)} "$@"\n',
             encoding="utf-8",
         )
         wrapper.chmod(0o755)
         return wrapper
 
-    def install_env(
-        self, home: Path, bin_dir: Path, monty: Path, **extra: str
-    ) -> dict[str, str]:
+    def install_env(self, home: Path, bin_dir: Path, monty: Path, **extra: str) -> dict[str, str]:
         env = os.environ.copy()
         env["SMARTPY_HOME"] = str(home)
         env["SMARTPY_BIN_DIR"] = str(bin_dir)
@@ -776,7 +782,9 @@ class TestInstallAndUninstall(SmartPyBase):
         env.update(extra)
         return env
 
-    def run_installer(self, args: list[str], env: dict[str, str]) -> subprocess.CompletedProcess[str]:
+    def run_installer(
+        self, args: list[str], env: dict[str, str]
+    ) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
             ["sh", str(REPO_ROOT / "install.sh"), *args],
             capture_output=True,
@@ -846,9 +854,7 @@ class TestInstallAndUninstall(SmartPyBase):
         self.assertTrue((home / "uninstall.sh").is_file())
         config_before = json.loads((home / "config.json").read_text(encoding="utf-8"))
         self.assertEqual(config_before["fallback_policy"], "ask")
-        self.assertEqual(
-            os.path.realpath(config_before["monty_path"]), os.path.realpath(monty)
-        )
+        self.assertEqual(os.path.realpath(config_before["monty_path"]), os.path.realpath(monty))
 
         # Launcher works with only the installed home (no PYTHONPATH to repo).
         clean_env = os.environ.copy()

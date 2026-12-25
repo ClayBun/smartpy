@@ -3,6 +3,7 @@
 Unknown AST nodes, modules, members, and dynamic code execution are always
 treated as unsupported. The analyzer never executes user code.
 """
+
 from __future__ import annotations
 
 from . import ANALYZER_VERSION, Any, _get_ast
@@ -45,9 +46,7 @@ def _contains_yield(node: Any) -> bool:
     stack = list(ast.iter_child_nodes(node))
     while stack:
         current = stack.pop()
-        if isinstance(
-            current, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)
-        ):
+        if isinstance(current, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):
             continue
         if isinstance(current, (ast.Yield, ast.YieldFrom)):
             return True
@@ -85,9 +84,7 @@ class CompatibilityAnalyzer:
         if key in self._seen:
             return
         self._seen.add(key)
-        self.reasons.append(
-            {"code": code, "detail": detail, "line": line, "column": column}
-        )
+        self.reasons.append({"code": code, "detail": detail, "line": line, "column": column})
 
     def mark_fs(self, node: Any) -> None:
         self.fs_nodes.append(node)
@@ -150,9 +147,7 @@ class CompatibilityAnalyzer:
                     if name in self.db["_known_unsupported_set"]:
                         detail = f"module `{name}` is not supported by Monty"
                     else:
-                        detail = (
-                            f"module `{name}` is not in the verified Monty compatibility list"
-                        )
+                        detail = f"module `{name}` is not in the verified Monty compatibility list"
                     self.add("unsupported_import", detail, node)
                 root = name.split(".", 1)[0]
                 if root in self.db["_fs_modules"] or name in self.db["_fs_modules"]:
@@ -256,9 +251,7 @@ class CompatibilityAnalyzer:
             if isinstance(node, (ast.Import, ast.ImportFrom)):
                 self.validate_import(node)
 
-        user_classes = {
-            node.name for node in nodes if isinstance(node, ast.ClassDef)
-        }
+        user_classes = {node.name for node in nodes if isinstance(node, ast.ClassDef)}
 
         # 3. Structural checks, builtins, calls and member accesses.
         for node in nodes:

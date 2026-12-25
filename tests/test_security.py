@@ -1,4 +1,5 @@
 """Security, fallback-policy and Monty mount-restriction tests."""
+
 from __future__ import annotations
 
 import json
@@ -31,9 +32,7 @@ class TestFallbackPolicy(SmartPyBase):
         self.assertIn("fallback-ran True", r.stdout)
         self.assertIn("fallback_policy=allow", r.stderr)
 
-        home_ask = self.make_home(
-            fallback_policy="ask", trusted_paths=[str(trusted_dir)]
-        )
+        home_ask = self.make_home(fallback_policy="ask", trusted_paths=[str(trusted_dir)])
         r = self.run_smartpy([str(inside)], home=home_ask)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("fallback-ran True", r.stdout)
@@ -57,9 +56,7 @@ class TestFallbackPolicy(SmartPyBase):
         trusted_dir = self.tmp / "trusted-deny"
         trusted_dir.mkdir()
         script = self.write_script("trusted-deny/inside.py", self.SCRIPT_CODE)
-        home = self.make_home(
-            fallback_policy="deny", trusted_paths=[str(trusted_dir)]
-        )
+        home = self.make_home(fallback_policy="deny", trusted_paths=[str(trusted_dir)])
 
         r = self.run_smartpy([str(script)], home=home)
         self.assertEqual(r.returncode, 77, f"{r.stdout}\n{r.stderr}")
@@ -132,8 +129,7 @@ class TestMountSecurity(SmartPyBase):
         data_dir = self.tmp / "data"
         data_dir.mkdir()
         read_code = (
-            "from pathlib import Path\n"
-            "print('read:', Path('/data/a.txt').read_text().strip())\n"
+            "from pathlib import Path\nprint('read:', Path('/data/a.txt').read_text().strip())\n"
         )
         mount = f"{data_dir}::/data::ro"
         checked = self.check_json(code=read_code, extra=["-m", mount])
@@ -147,8 +143,7 @@ class TestMountSecurity(SmartPyBase):
         marker = self.tmp / "mount-conflict-marker"
         script = self.write_script(
             "unsupported_with_mount.py",
-            f"from pathlib import Path\nPath({str(marker)!r}).write_text('ran')\n"
-            "import numpy\n",
+            f"from pathlib import Path\nPath({str(marker)!r}).write_text('ran')\nimport numpy\n",
         )
         r = self.run_smartpy(
             [
@@ -169,9 +164,7 @@ class TestMountSecurity(SmartPyBase):
         self.assertIn("Monty-only", r.stderr)
 
         # --check is allowed to combine CPython with mounts for analysis only.
-        checked = self.check_json(
-            code="print(1)", extra=["--runtime", "cpython", "-m", mount]
-        )
+        checked = self.check_json(code="print(1)", extra=["--runtime", "cpython", "-m", mount])
         self.assertEqual(checked["runtime_requested"], "cpython")
 
     @require_monty
@@ -181,17 +174,13 @@ class TestMountSecurity(SmartPyBase):
         (data_dir / "a.txt").write_text("hello-mount\n", encoding="utf-8")
         mount = f"{data_dir}::/data::ro"
         read_code = (
-            "from pathlib import Path\n"
-            "print('read:', Path('/data/a.txt').read_text().strip())\n"
+            "from pathlib import Path\nprint('read:', Path('/data/a.txt').read_text().strip())\n"
         )
         r = self.run_smartpy(["--runtime", "monty", "-m", mount, "-c", read_code])
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("read: hello-mount", r.stdout)
 
-        write_code = (
-            "from pathlib import Path\n"
-            "Path('/data/new.txt').write_text('denied')\n"
-        )
+        write_code = "from pathlib import Path\nPath('/data/new.txt').write_text('denied')\n"
         r = self.run_smartpy(["--runtime", "monty", "-m", mount, "-c", write_code])
         self.assertEqual(r.returncode, 1)
         self.assertIn("PermissionError", r.stderr)
@@ -213,19 +202,12 @@ class TestMountSecurity(SmartPyBase):
             "open('/data/written.txt', 'w').write('persisted'); "
             "print(open('/data/written.txt').read())\n"
         )
-        r = self.run_smartpy(
-            ["--runtime", "monty", "-m", f"{data_dir}::/data::rw", "-c", rw_code]
-        )
+        r = self.run_smartpy(["--runtime", "monty", "-m", f"{data_dir}::/data::rw", "-c", rw_code])
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("persisted", r.stdout)
-        self.assertEqual(
-            (data_dir / "written.txt").read_text(encoding="utf-8"), "persisted"
-        )
+        self.assertEqual((data_dir / "written.txt").read_text(encoding="utf-8"), "persisted")
 
-        overlay_code = (
-            "open('/data/overlay.txt', 'w').write('memory-only'); "
-            "print('overlay-ok')\n"
-        )
+        overlay_code = "open('/data/overlay.txt', 'w').write('memory-only'); print('overlay-ok')\n"
         r = self.run_smartpy(
             [
                 "--runtime",

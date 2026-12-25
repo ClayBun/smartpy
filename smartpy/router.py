@@ -7,6 +7,7 @@ configured fallback policy explicitly authorizes it.
 The router uses an argument array with execvpe (never a shell), never runs a
 script twice, and never retries a Monty runtime error on CPython.
 """
+
 from __future__ import annotations
 
 import os
@@ -245,9 +246,7 @@ def summarize_reasons(result: dict[str, Any], limit: int = 2) -> str:
     parse_error = result.get("parse_error")
     if parse_error:
         line = parse_error.get("line")
-        prefix = (
-            f"syntax error at line {line}: " if line is not None else "syntax error: "
-        )
+        prefix = f"syntax error at line {line}: " if line is not None else "syntax error: "
         return prefix + str(parse_error.get("message", "invalid syntax"))
     reasons = result.get("reasons", [])
     shown = "; ".join(format_reason(r) for r in reasons[:limit])
@@ -263,19 +262,14 @@ def apply_cli_constraints(
 ) -> dict[str, Any]:
     result = dict(base)
     reasons = [dict(reason) for reason in base.get("reasons", [])]
-    seen = {
-        (r.get("code"), r.get("detail"), r.get("line"), r.get("column"))
-        for r in reasons
-    }
+    seen = {(r.get("code"), r.get("detail"), r.get("line"), r.get("column")) for r in reasons}
 
     def add(code: str, detail: str) -> None:
         key = (code, detail, None, None)
         if key in seen:
             return
         seen.add(key)
-        reasons.append(
-            {"code": code, "detail": detail, "line": None, "column": None}
-        )
+        reasons.append({"code": code, "detail": detail, "line": None, "column": None})
 
     if opts.script_args:
         add(
@@ -343,14 +337,11 @@ def authorize_fallback(
     return False, "non-interactive session (policy=ask)"
 
 
-def emit_cpython_notice(
-    authorization: str, result: dict[str, Any] | None = None
-) -> None:
+def emit_cpython_notice(authorization: str, result: dict[str, Any] | None = None) -> None:
     if result is not None and not result.get("compatible", True):
         summary = summarize_reasons(result)
         message = (
-            f"[smartpy] CPython selected: automatic fallback ({authorization}); "
-            f"reason: {summary}\n"
+            f"[smartpy] CPython selected: automatic fallback ({authorization}); reason: {summary}\n"
         )
     else:
         message = f"[smartpy] CPython selected: {authorization}\n"
@@ -358,9 +349,7 @@ def emit_cpython_notice(
     sys.stderr.flush()
 
 
-def emit_refusal(
-    opts: Options, cfg: dict[str, Any], result: dict[str, Any], why: str
-) -> None:
+def emit_refusal(opts: Options, cfg: dict[str, Any], result: dict[str, Any], why: str) -> None:
     policy = cfg["fallback_policy"]
     if why.startswith("user declined") or why.startswith("interrupted"):
         hint = "Run again and confirm, or pass --allow-cpython-fallback."
@@ -573,9 +562,7 @@ def run_process(
         sys.stderr.flush()
         return EXIT_INTERRUPTED
     if timed_out:
-        sys.stderr.write(
-            f"[smartpy] timeout after {timeout:g}s; runtime terminated\n"
-        )
+        sys.stderr.write(f"[smartpy] timeout after {timeout:g}s; runtime terminated\n")
         sys.stderr.flush()
         return EXIT_TIMEOUT
     return rc if rc is not None else 1

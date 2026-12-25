@@ -1,4 +1,5 @@
 """Allow ``python -m smartpy`` execution."""
+
 from __future__ import annotations
 
 from .router import main

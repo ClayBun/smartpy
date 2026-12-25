@@ -13,6 +13,7 @@ still run.
 Example:
     python3 benchmarks/benchmark.py --runs 15 --json benchmarks/results/local.json
 """
+
 from __future__ import annotations
 
 import argparse
@@ -182,11 +183,7 @@ def main() -> int:
 
     smartpy_cmd = resolve_smartpy(args.smartpy)
     python_bin = args.python or sys.executable
-    monty_bin = (
-        os.path.abspath(args.monty)
-        if args.monty
-        else find_monty()
-    )
+    monty_bin = os.path.abspath(args.monty) if args.monty else find_monty()
     if monty_bin and not (os.path.isfile(monty_bin) and os.access(monty_bin, os.X_OK)):
         monty_bin = None
 
@@ -255,12 +252,8 @@ def main() -> int:
             proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
             return json.loads(proc.stdout)
 
-        check_monty = probe_json(
-            [*smartpy_cmd, "--check", "--json", str(monty_script)]
-        )
-        check_cpython = probe_json(
-            [*smartpy_cmd, "--check", "--json", str(cpython_script)]
-        )
+        check_monty = probe_json([*smartpy_cmd, "--check", "--json", str(monty_script)])
+        check_cpython = probe_json([*smartpy_cmd, "--check", "--json", str(cpython_script)])
 
         timings: dict[str, dict[str, float]] = {}
         for label, cmd in commands.items():

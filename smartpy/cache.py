@@ -1,4 +1,5 @@
 """Analysis-only compatibility cache with atomic writes and strict validation."""
+
 from __future__ import annotations
 
 import os
@@ -89,9 +90,7 @@ def _valid_cached_result(result: Any, db: dict[str, Any]) -> bool:
     for reason in reasons:
         if not isinstance(reason, dict):
             return False
-        if not isinstance(reason.get("code"), str) or not isinstance(
-            reason.get("detail"), str
-        ):
+        if not isinstance(reason.get("code"), str) or not isinstance(reason.get("detail"), str):
             return False
         for field in ("line", "column"):
             value = reason.get(field)
@@ -110,9 +109,7 @@ def _valid_cached_result(result: Any, db: dict[str, Any]) -> bool:
     return True
 
 
-def read_cache(
-    cache_dir: str, key: str, db: dict[str, Any]
-) -> dict[str, Any] | None:
+def read_cache(cache_dir: str, key: str, db: dict[str, Any]) -> dict[str, Any] | None:
     json = _get_json()
     path = os.path.join(cache_dir, key + ".json")
     try:
@@ -184,9 +181,7 @@ def write_cache(
         }
         payload["cache_payload_sha256"] = _payload_sha256(payload)
         data = (json.dumps(payload, sort_keys=True) + "\n").encode("utf-8")
-        temp_name = os.path.join(
-            cache_dir, f".tmp-{os.getpid()}-{os.urandom(8).hex()}"
-        )
+        temp_name = os.path.join(cache_dir, f".tmp-{os.getpid()}-{os.urandom(8).hex()}")
         fd = os.open(temp_name, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         try:
             with os.fdopen(fd, "wb") as handle:

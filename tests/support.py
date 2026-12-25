@@ -1,4 +1,5 @@
 """Shared test helpers for the SmartPy test suite (standard library only)."""
+
 from __future__ import annotations
 
 import json
@@ -116,9 +117,7 @@ class SmartPyBase(unittest.TestCase):
         target_home = home if home is not None else self.default_home
         env["SMARTPY_HOME"] = str(target_home)
         pythonpath = env.get("PYTHONPATH", "")
-        env["PYTHONPATH"] = (
-            str(REPO_ROOT) + (os.pathsep + pythonpath if pythonpath else "")
-        )
+        env["PYTHONPATH"] = str(REPO_ROOT) + (os.pathsep + pythonpath if pythonpath else "")
         if extra:
             env.update(extra)
         return env
@@ -217,9 +216,7 @@ class SmartPyBase(unittest.TestCase):
             if proc.poll() is None:
                 proc.kill()
                 proc.wait(timeout=2)
-                self.fail(
-                    f"interactive smartpy did not finish within {timeout}s: {output!r}"
-                )
+                self.fail(f"interactive smartpy did not finish within {timeout}s: {output!r}")
             returncode = proc.wait(timeout=2)
         finally:
             os.close(master)
