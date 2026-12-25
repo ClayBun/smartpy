@@ -1,13 +1,13 @@
 {
   "commands": {
-    "analysis: smartpy --check --json (cached)": "/data/data/com.termux/files/usr/tmp/opencode/smartpy-android-after/bin/smartpy --check --json /data/data/com.termux/files/usr/tmp/smartpy-bench-t86iqfyy/monty_workload.py",
-    "analysis: smartpy --check --json --no-cache": "/data/data/com.termux/files/usr/tmp/opencode/smartpy-android-after/bin/smartpy --check --json --no-cache /data/data/com.termux/files/usr/tmp/smartpy-bench-t86iqfyy/monty_workload.py",
-    "cpython workload: direct python3": "/data/data/com.termux/files/usr/bin/python3 /data/data/com.termux/files/usr/tmp/smartpy-bench-t86iqfyy/cpython_workload.py",
-    "cpython workload: smartpy --runtime cpython": "/data/data/com.termux/files/usr/tmp/opencode/smartpy-android-after/bin/smartpy --runtime cpython /data/data/com.termux/files/usr/tmp/smartpy-bench-t86iqfyy/cpython_workload.py",
-    "cpython workload: smartpy AUTO fallback": "/data/data/com.termux/files/usr/tmp/opencode/smartpy-android-after/bin/smartpy --allow-cpython-fallback /data/data/com.termux/files/usr/tmp/smartpy-bench-t86iqfyy/cpython_workload.py",
-    "monty workload: direct monty-native": "/data/data/com.termux/files/usr/bin/monty-native /data/data/com.termux/files/usr/tmp/smartpy-bench-t86iqfyy/monty_workload.py",
-    "monty workload: direct python3": "/data/data/com.termux/files/usr/bin/python3 /data/data/com.termux/files/usr/tmp/smartpy-bench-t86iqfyy/monty_workload.py",
-    "monty workload: smartpy AUTO": "/data/data/com.termux/files/usr/tmp/opencode/smartpy-android-after/bin/smartpy /data/data/com.termux/files/usr/tmp/smartpy-bench-t86iqfyy/monty_workload.py",
+    "analysis: smartpy --check --json (cached)": "/data/data/com.termux/files/usr/tmp/opencode/smartpy-android-after/bin/smartpy --check --json /data/data/com.termux/files/usr/tmp/smartpy-bench-bqh9rgxt/monty_workload.py",
+    "analysis: smartpy --check --json --no-cache": "/data/data/com.termux/files/usr/tmp/opencode/smartpy-android-after/bin/smartpy --check --json --no-cache /data/data/com.termux/files/usr/tmp/smartpy-bench-bqh9rgxt/monty_workload.py",
+    "cpython workload: direct python3": "/data/data/com.termux/files/usr/bin/python3 /data/data/com.termux/files/usr/tmp/smartpy-bench-bqh9rgxt/cpython_workload.py",
+    "cpython workload: smartpy --runtime cpython": "/data/data/com.termux/files/usr/tmp/opencode/smartpy-android-after/bin/smartpy --runtime cpython /data/data/com.termux/files/usr/tmp/smartpy-bench-bqh9rgxt/cpython_workload.py",
+    "cpython workload: smartpy AUTO fallback": "/data/data/com.termux/files/usr/tmp/opencode/smartpy-android-after/bin/smartpy --allow-cpython-fallback /data/data/com.termux/files/usr/tmp/smartpy-bench-bqh9rgxt/cpython_workload.py",
+    "monty workload: direct monty-native": "/data/data/com.termux/files/usr/bin/monty-native /data/data/com.termux/files/usr/tmp/smartpy-bench-bqh9rgxt/monty_workload.py",
+    "monty workload: direct python3": "/data/data/com.termux/files/usr/bin/python3 /data/data/com.termux/files/usr/tmp/smartpy-bench-bqh9rgxt/monty_workload.py",
+    "monty workload: smartpy AUTO": "/data/data/com.termux/files/usr/tmp/opencode/smartpy-android-after/bin/smartpy /data/data/com.termux/files/usr/tmp/smartpy-bench-bqh9rgxt/monty_workload.py",
     "startup: monty-native --version": "/data/data/com.termux/files/usr/bin/monty-native --version",
     "startup: python3 --version": "/data/data/com.termux/files/usr/bin/python3 --version",
     "startup: smartpy --help": "/data/data/com.termux/files/usr/tmp/opencode/smartpy-android-after/bin/smartpy --help",
@@ -17,40 +17,40 @@
   "environment": "android-termux",
   "memory": {
     "cpython workload: direct python3": {
-      "maxrss_kb": 13908,
+      "maxrss_kb": 13860,
       "rc": 0
     },
     "cpython workload: smartpy --runtime cpython": {
-      "maxrss_kb": 13904,
+      "maxrss_kb": 13936,
       "rc": 0
     },
     "cpython workload: smartpy AUTO fallback": {
-      "maxrss_kb": 16980,
+      "maxrss_kb": 17244,
       "rc": 0
     },
     "monty workload: direct monty-native": {
-      "maxrss_kb": 13896,
+      "maxrss_kb": 14028,
       "rc": 0
     },
     "monty workload: smartpy AUTO": {
-      "maxrss_kb": 16880,
+      "maxrss_kb": 17264,
       "rc": 0
     },
     "startup: smartpy --info": {
-      "maxrss_kb": 16924,
+      "maxrss_kb": 17060,
       "rc": 0
     },
     "startup: smartpy --version": {
-      "maxrss_kb": 13952,
+      "maxrss_kb": 14036,
       "rc": 0
     }
   },
   "monty": "/data/data/com.termux/files/usr/bin/monty-native",
   "overhead": {
-    "analysis_cache_saved_ms": 40.70861500076717,
-    "cpython_explicit_overhead_ms": 74.80438399943523,
-    "cpython_routing_overhead_ms": 91.55199999804609,
-    "monty_routing_overhead_ms": 110.75615400477545
+    "analysis_cache_saved_ms": 24.65707700321218,
+    "cpython_explicit_overhead_ms": 89.2467689991463,
+    "cpython_routing_overhead_ms": 139.91915299993707,
+    "monty_routing_overhead_ms": 128.46130799880484
   },
   "platform": {
     "machine": "aarch64",
@@ -69,137 +69,137 @@
   "rss_note": "ru_maxrss from wait4/getrusage, reported as maxrss_kb (Linux/Android KiB)",
   "runs": 25,
   "smartpy_command": "/data/data/com.termux/files/usr/tmp/opencode/smartpy-android-after/bin/smartpy",
-  "timestamp_utc": "2026-12-25T19:18:35.615263+00:00",
+  "timestamp_utc": "2026-12-25T19:25:22.746862+00:00",
   "timings": {
     "analysis: smartpy --check --json (cached)": {
-      "cv_percent": 16.688337612618618,
-      "max_ms": 197.43207699502818,
-      "mean_ms": 120.27697227953468,
-      "median_ms": 118.54707699967548,
-      "min_ms": 88.66469200438587,
-      "p95_ms": 132.32192239520373,
+      "cv_percent": 9.897454579976383,
+      "max_ms": 125.22923100186745,
+      "mean_ms": 111.9507693205378,
+      "median_ms": 116.8631539985654,
+      "min_ms": 92.19753900106298,
+      "p95_ms": 124.24787660129367,
       "runs": 25,
-      "stdev_ms": 20.072227204244452
+      "stdev_ms": 11.080276545434364
     },
     "analysis: smartpy --check --json --no-cache": {
-      "cv_percent": 21.915314521939084,
-      "max_ms": 246.76315399847226,
-      "mean_ms": 159.7930060804356,
-      "median_ms": 159.25569200044265,
-      "min_ms": 95.41476900631096,
-      "p95_ms": 208.67355339578344,
+      "cv_percent": 20.33905951833321,
+      "max_ms": 155.34422999917297,
+      "mean_ms": 124.72084304055898,
+      "median_ms": 141.52023100177757,
+      "min_ms": 92.64976900158217,
+      "p95_ms": 151.51312240195693,
       "runs": 25,
-      "stdev_ms": 35.01913986658871
+      "stdev_ms": 25.367046497786234
     },
     "cpython workload: direct python3": {
-      "cv_percent": 17.650170421033145,
-      "max_ms": 116.94669199641794,
-      "mean_ms": 89.46494764037197,
-      "median_ms": 96.44238500186475,
-      "min_ms": 62.04992299899459,
-      "p95_ms": 104.99827680323504,
+      "cv_percent": 12.04384241814641,
+      "max_ms": 98.33838399936212,
+      "mean_ms": 78.40209536079783,
+      "median_ms": 80.57930799986934,
+      "min_ms": 63.903923000907525,
+      "p95_ms": 93.97083100047894,
       "runs": 25,
-      "stdev_ms": 15.790715725613726
+      "stdev_ms": 9.442624817779366
     },
     "cpython workload: smartpy --runtime cpython": {
-      "cv_percent": 13.060251982758263,
-      "max_ms": 218.52838400081964,
-      "mean_ms": 173.10684620024404,
-      "median_ms": 171.24676900129998,
-      "min_ms": 144.62738500151318,
-      "p95_ms": 209.75747639895414,
+      "cv_percent": 33.00677422122805,
+      "max_ms": 349.3052310004714,
+      "mean_ms": 198.97292911977274,
+      "median_ms": 169.82607699901564,
+      "min_ms": 142.13261599797988,
+      "p95_ms": 330.46635359933134,
       "runs": 25,
-      "stdev_ms": 22.60819031315767
+      "stdev_ms": 65.6745454759275
     },
     "cpython workload: smartpy AUTO fallback": {
-      "cv_percent": 24.91268460995699,
-      "max_ms": 321.7960000038147,
-      "mean_ms": 220.70333543990273,
-      "median_ms": 187.99438499991084,
-      "min_ms": 159.20984600234078,
-      "p95_ms": 321.44136899732985,
+      "cv_percent": 29.200350349096325,
+      "max_ms": 398.9799999981187,
+      "mean_ms": 243.32486144063296,
+      "median_ms": 220.4984609998064,
+      "min_ms": 152.572692000831,
+      "p95_ms": 328.6300306019257,
       "runs": 25,
-      "stdev_ms": 54.9831258817984
+      "stdev_ms": 71.05171202711801
     },
     "monty workload: direct monty-native": {
-      "cv_percent": 8.308897121454587,
-      "max_ms": 11.78423099918291,
-      "mean_ms": 9.054320078575984,
-      "median_ms": 8.798384995316155,
-      "min_ms": 8.361461994354613,
-      "p95_ms": 10.636784399684982,
+      "cv_percent": 23.337870588771832,
+      "max_ms": 32.99415400397265,
+      "mean_ms": 22.889713799813762,
+      "median_ms": 23.779923001711722,
+      "min_ms": 8.906846000172663,
+      "p95_ms": 31.391738200909437,
       "runs": 25,
-      "stdev_ms": 0.7523141403760846
+      "stdev_ms": 5.3419717847407835
     },
     "monty workload: direct python3": {
-      "cv_percent": 15.994710376081722,
-      "max_ms": 86.45238499593688,
-      "mean_ms": 75.94457544037141,
-      "median_ms": 81.78561500244541,
-      "min_ms": 48.12584599858383,
-      "p95_ms": 85.39259980170755,
+      "cv_percent": 23.589657532993368,
+      "max_ms": 86.05546100443462,
+      "mean_ms": 67.54280304041458,
+      "median_ms": 69.84530799672939,
+      "min_ms": 46.85515399614815,
+      "p95_ms": 85.50721560313832,
       "runs": 25,
-      "stdev_ms": 12.147114888032297
+      "stdev_ms": 15.933115925418031
     },
     "monty workload: smartpy AUTO": {
-      "cv_percent": 12.508253549812984,
-      "max_ms": 149.21846200013533,
-      "mean_ms": 120.6221938400995,
-      "median_ms": 119.55453900009161,
-      "min_ms": 97.40553900337545,
-      "p95_ms": 147.16216899687424,
+      "cv_percent": 19.796819650266226,
+      "max_ms": 202.328307001153,
+      "mean_ms": 150.86571992083918,
+      "median_ms": 152.24123100051656,
+      "min_ms": 102.13946099975146,
+      "p95_ms": 198.94703119935,
       "runs": 25,
-      "stdev_ms": 15.087729842866542
+      "stdev_ms": 29.866614486804302
     },
     "startup: monty-native --version": {
-      "cv_percent": 22.981925311508817,
-      "max_ms": 28.27515399985714,
-      "mean_ms": 19.18838768004207,
-      "median_ms": 20.765462002600543,
-      "min_ms": 11.308692999591585,
-      "p95_ms": 23.11998459917959,
+      "cv_percent": 18.260798796927222,
+      "max_ms": 23.601230001077056,
+      "mean_ms": 19.98172595980577,
+      "median_ms": 21.08869200310437,
+      "min_ms": 10.928691997833084,
+      "p95_ms": 23.415446004946716,
       "runs": 25,
-      "stdev_ms": 4.409860925110029
+      "stdev_ms": 3.6488227736735066
     },
     "startup: python3 --version": {
-      "cv_percent": 27.306559488569683,
-      "max_ms": 40.766769998299424,
-      "mean_ms": 22.029830719984602,
-      "median_ms": 21.62315400346415,
-      "min_ms": 10.732000002462883,
-      "p95_ms": 29.960061401652638,
+      "cv_percent": 40.01608593595364,
+      "max_ms": 18.16361500095809,
+      "mean_ms": 9.389372280274983,
+      "median_ms": 7.718692999333143,
+      "min_ms": 7.383461997960694,
+      "p95_ms": 18.010953604243692,
       "runs": 25,
-      "stdev_ms": 6.015588830783795
+      "stdev_ms": 3.7572592805214478
     },
     "startup: smartpy --help": {
-      "cv_percent": 26.880469443607975,
-      "max_ms": 154.8692310025217,
-      "mean_ms": 104.83709855994675,
-      "median_ms": 104.58553899661638,
-      "min_ms": 54.63346200122032,
-      "p95_ms": 149.84272320143643,
+      "cv_percent": 13.427102259010123,
+      "max_ms": 76.6979230029392,
+      "mean_ms": 62.12612611998338,
+      "median_ms": 62.622691999422386,
+      "min_ms": 47.00400000001537,
+      "p95_ms": 75.23373860167338,
       "runs": 25,
-      "stdev_ms": 28.180704243971668
+      "stdev_ms": 8.341738483691767
     },
     "startup: smartpy --info": {
-      "cv_percent": 11.120634675548162,
-      "max_ms": 186.97669300308917,
-      "mean_ms": 160.15943700040225,
-      "median_ms": 157.91592299501644,
-      "min_ms": 127.43638399842894,
-      "p95_ms": 183.83298440021463,
+      "cv_percent": 19.352423909796496,
+      "max_ms": 223.12246099318145,
+      "mean_ms": 153.8288891594857,
+      "median_ms": 158.65746200142894,
+      "min_ms": 109.82923099800246,
+      "p95_ms": 200.4844309994951,
       "runs": 25,
-      "stdev_ms": 17.810745887229444
+      "stdev_ms": 29.76961872587466
     },
     "startup: smartpy --version": {
-      "cv_percent": 13.06031058527038,
-      "max_ms": 110.95938499784097,
-      "mean_ms": 80.50482143968111,
-      "median_ms": 82.64000000053784,
-      "min_ms": 51.96123100176919,
-      "p95_ms": 86.27415399969323,
+      "cv_percent": 23.121974511556857,
+      "max_ms": 159.04153900191886,
+      "mean_ms": 103.68871996062808,
+      "median_ms": 95.20246100146323,
+      "min_ms": 54.039308000938036,
+      "p95_ms": 151.97007679671512,
       "runs": 25,
-      "stdev_ms": 10.514179716139692
+      "stdev_ms": 23.974879400655993
     }
   },
   "unavailable": {}
